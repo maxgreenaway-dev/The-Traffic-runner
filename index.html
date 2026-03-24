@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traffic Runner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-day">
+  <main class="game-shell">
+    <section class="hero-card" id="homeScreen">
+      <div class="hero-copy">
+        <h1>Traffic Runner</h1>
+        <p class="hero-text">Created by Max.E.Greenaway</p>
+        <p class="hero-text">A pixel astronaut tears through a strange city, leaping traffic, landing on floating hazards, ducking helmet pets, and blasting weird creatures apart while you save coins for stronger characters and gear.</p>
+        <div class="hero-actions">
+          <button id="playButton" type="button">Play</button>
+          <button id="skipLevelButton" type="button">Skip Level</button>
+          <button id="resetHighScoreButton" type="button">Reset High Score</button>
+          <button id="homeThemeToggle" type="button">Switch to Night</button>
+          <button id="homeAudioToggle" type="button">Sound On</button>
+          <div class="hero-score">
+            <span>Highest Score</span>
+            <strong id="homeHighScore">0 m</strong>
+          </div>
+          <div class="hero-score">
+            <span>Bank Coins</span>
+            <strong id="bankCoins">0</strong>
+          </div>
+        </div>
+        <p class="controls-line">Controls: <strong>Space</strong> jump, <strong>Right Arrow / D</strong> shoot, <strong>Down Arrow / S</strong> crouch, <strong>Left Arrow / A</strong> kick, <strong>Shift</strong> grenade.</p>
+      </div>
+      <div class="hero-art">
+        <div class="selector-card">
+          <p class="selector-title">Character Bay</p>
+          <div class="selector-row">
+            <button id="prevCharacter" type="button" aria-label="Previous character">&lt;</button>
+            <div class="character-preview" id="characterPreview">
+              <canvas id="homePreview" width="320" height="320" aria-label="Character gameplay preview"></canvas>
+            </div>
+            <button id="nextCharacter" type="button" aria-label="Next character">&gt;</button>
+          </div>
+          <h3 id="characterName">Astronaut</h3>
+          <p id="characterDescription">Standard suit, standard blaster, balanced jump.</p>
+          <div class="selector-actions">
+            <strong id="characterPrice">Owned</strong>
+            <button id="characterAction" type="button">Select</button>
+          </div>
+          <div class="weapon-card">
+            <p class="selector-title">Weapon Bay</p>
+            <h3 id="weaponName">Blaster</h3>
+            <p id="weaponDescription">Default weapon. Unlimited standard shots.</p>
+            <div class="selector-actions">
+              <strong id="weaponPrice">Owned</strong>
+              <button id="weaponCycle" type="button">Next Weapon</button>
+              <button id="weaponAction" type="button">Equip</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hud hidden" id="gameHud">
+      <div>
+        <h2>Traffic Runner</h2>
+        <p>Run farther, jump traffic, crouch under helmet pets, kick cars away, blast anything weird, and hit the portal at 2000 m.</p>
+      </div>
+      <div class="hud-panel">
+        <div class="stat"><span>Distance</span><strong id="distance">0 m</strong></div>
+        <div class="stat"><span>Best</span><strong id="bestScore">0 m</strong></div>
+        <div class="stat"><span>Coins</span><strong id="coins">0</strong></div>
+        <div class="stat"><span>Creatures</span><strong id="kills">0</strong></div>
+        <div class="stat"><span>World</span><strong id="worldMode">Day</strong></div>
+        <button id="themeToggle" type="button" aria-label="Toggle day and night mode">Switch to Night</button>
+        <button id="audioToggle" type="button" aria-label="Toggle game audio">Sound On</button>
+        <button id="goHomeButton" type="button" aria-label="Return to home screen">Go Home</button>
+      </div>
+    </section>
+
+    <section class="canvas-frame">
+      <canvas id="game" width="1200" height="675" aria-label="Astronaut arcade game"></canvas>
+      <div class="overlay hidden" id="overlay">
+        <h2 id="overlayTitle">Game Over</h2>
+        <p id="overlayMessage"></p>
+        <button id="menuButton" type="button">Back to Home</button>
+        <button id="restartButton" type="button">Restart Run</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
